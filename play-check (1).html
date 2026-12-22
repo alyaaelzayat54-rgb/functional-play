@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="استبيان سريع عن اللعب الوظيفي للطفل من سنة ونص لسنتين، مع أنشطة بسيطة تتجرب في البيت.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="استبيان اللعب الوظيفي (سنة ونص – سنتين)">
+<meta property="og:description" content="12 سؤال سريع عن طريقة لعب طفلك في السن ده، ونتيجة فيها أنشطة بسيطة للبيت.">
+<title>استبيان اللعب الوظيفي (سنة ونص – سنتين)</title>
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --card:#fffdf9;
+    --ink:#22302f;
+    --muted:#6b7a78;
+    --line:#e4ded3;
+    --accent:#2f6f6a;
+    --accent-soft:#e7f0ec;
+    --warm:#b07a4a;
+    --warm-soft:#f7ecdf;
+    --shadow:0 1px 2px rgba(34,48,47,.05), 0 8px 24px rgba(34,48,47,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 40px;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+  header.top{padding:26px 0 6px;text-align:center}
+  .kicker{
+    display:inline-block;
+    font-size:12.5px;
+    letter-spacing:.2px;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border-radius:999px;
+    padding:4px 12px;
+    margin-bottom:12px;
+  }
+  h1{
+    font-size:25px;
+    line-height:1.4;
+    margin:0 0 8px;
+    font-weight:700;
+    letter-spacing:-.2px;
+  }
+  .sub{
+    margin:0;
+    font-size:14.5px;
+    color:var(--muted);
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:18px 16px;
+    margin:16px 0;
+  }
+  .intro p{margin:0 0 10px;font-size:15.5px}
+  .intro p:last-child{margin-bottom:0}
+  .note{
+    font-size:13px;
+    color:var(--muted);
+    background:#f1eee7;
+    border-radius:12px;
+    padding:10px 12px;
+    margin:0;
+  }
+  .note strong{color:#4b5b59;font-weight:600}
+  .progress-box{position:sticky;top:0;z-index:5;padding:10px 0 8px;background:linear-gradient(var(--bg) 72%,rgba(246,244,239,0))}
+  .progress-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .bar{height:6px;background:#e6e1d7;border-radius:999px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s ease}
+  .q{padding:16px 0;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:none}
+  .q .num{
+    font-size:12.5px;
+    color:var(--accent);
+    font-weight:600;
+  }
+  .q .txt{display:block;font-size:16px;margin:2px 0 4px;font-weight:600;line-height:1.6}
+  .q .hint{display:block;font-size:13.5px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+  .opts{display:flex;gap:10px}
+  .opt{
+    flex:1 1 0;
+    appearance:none;
+    border:1px solid var(--line);
+    background:#fbf9f4;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    padding:11px 8px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .opt:active{transform:translateY(1px)}
+  .opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .opt[aria-pressed="true"]{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .opt.no[aria-pressed="true"]{
+    background:#8a6a4f;
+    border-color:#8a6a4f;
+    color:#fff;
+  }
+  .cta{
+    display:block;
+    width:100%;
+    margin:18px 0 6px;
+    appearance:none;
+    border:none;
+    border-radius:14px;
+    background:var(--accent);
+    color:#fff;
+    font-family:inherit;
+    font-size:17px;
+    font-weight:700;
+    padding:15px 16px;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(47,111,106,.22);
+  }
+  .cta:disabled{background:#c9cfcb;color:#f3f4f2;box-shadow:none;cursor:not-allowed}
+  .cta.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none;font-size:16px}
+  .hint-under{text-align:center;font-size:13px;color:var(--muted);margin:0 0 6px}
+  .result{display:none}
+  .result.show{display:block}
+  .verdict{
+    border-radius:16px;
+    padding:18px 16px;
+    margin:14px 0;
+    border:1px solid var(--line);
+    background:var(--card);
+    box-shadow:var(--shadow);
+  }
+  .verdict .tag{
+    display:inline-block;
+    font-size:12.5px;
+    font-weight:700;
+    padding:4px 11px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+  .verdict h2{font-size:19px;margin:0 0 8px;line-height:1.5}
+  .verdict p{margin:0;font-size:15px}
+  .v-clear .tag{background:var(--accent-soft);color:var(--accent)}
+  .v-watch .tag{background:var(--warm-soft);color:var(--warm)}
+  .v-follow .tag{background:#f6e6e2;color:#a4553f}
+  .count{font-size:14px;color:var(--muted);margin:0 0 4px}
+  h3{font-size:16.5px;margin:0 0 10px}
+  ul.clean{list-style:none;margin:0;padding:0}
+  ul.clean li{
+    position:relative;
+    padding:0 22px 10px 0;
+    font-size:15px;
+    line-height:1.7;
+  }
+  ul.clean li:before{
+    content:"";
+    position:absolute;
+    right:4px;
+    top:11px;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  ul.clean li:last-child{padding-bottom:0}
+  .tips li:before{background:var(--warm)}
+  .small{font-size:13.5px;color:var(--muted)}
+  footer{
+    margin-top:22px;
+    text-align:center;
+    font-size:12.5px;
+    color:#8b9694;
+  }
+  @media (min-width:560px){
+    body{font-size:17px}
+    h1{font-size:29px}
+    .wrap{padding:0 22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="kicker">دليل سريع للأم</span>
+    <h1>استبيان اللعب الوظيفي<br><span style="font-size:17px;font-weight:600;color:var(--muted)">من سنة ونص لسنتين</span></h1>
+    <p class="sub">12 سؤال عن طريقة لعب طفلك في السن ده</p>
+  </header>
+
+  <div id="intro">
+    <div class="card intro">
+      <p>اللعب في السن ده مش رفاهية: الطفل بيتعلم وهو بيرص مكعبات، وبيحط الشكل في مطرحه، وبيعمل نفسه بيأكل العروسة. الأسئلة اللي تحت بتشوف إذا كانت الحاجات دي بتبان في لعب طفلك اليومي.</p>
+      <p>جاوبي على قد اللي شوفتيه بنفسك في آخر أسبوعين، ومفيش إجابة غلط. الوقت اللي هياخده حوالي دقيقتين.</p>
+      <p class="note"><strong>مهم:</strong> ده دليل توعوي سريع ومش تشخيص، ومش بديل عن كشف أخصائي. لو عندك قلق في الكلام أو اللعب أو السمع، استشيري مختص في أي وقت من غير ما تستني النتيجة.</p>
+    </div>
+  </div>
+
+  <div id="form">
+    <div class="progress-box">
+      <div class="progress-row">
+        <span id="progText">جاوبتي على 0 من 12</span>
+        <span id="progLeft">فاضل 12</span>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+
+    <div class="card" id="qlist"></div>
+
+    <button class="cta" id="submit" disabled>شوفي النتيجة</button>
+    <p class="hint-under">النتيجة بتظهر لما تجاوبي على الأسئلة كلها</p>
+  </div>
+
+  <div class="result" id="result">
+    <div id="resultBody"></div>
+    <p class="note" style="margin:16px 0 0"><strong>افتكري:</strong> النتيجة دي مجرد مؤشر من إجاباتك النهاردة، وبتتغير مع الوقت والتجربة. مش تشخيص، ومش بديل عن رأي أخصائي تخاطب أو نمو الطفل.</p>
+    <button class="cta ghost" id="again">ابدئي من جديد</button>
+  </div>
+
+  <footer>معلومات عامة للأهل · مش تشخيص طبي</footer>
+</div>
+
+<script>
+(function(){
+  var QUESTIONS = [
+    {t:"بيستخدم اللعبة بطريقتها الصح؟",
+     h:"بيرص مكعبات فوق بعض، بيدق على الطبل، بيحط الشكل في مطرحه."},
+    {t:"بيرص ٢ أو ٣ مكعبات فوق بعض من غير ما يقعوا؟",
+     h:"لو المكعبات مش موجودة، ينفع أي حاجة زي علب صغيرة."},
+    {t:"بيدخّل الشكل في الفتحة اللي على شكله؟",
+     h:"زي المربع في المربع أو الدايرة في الدايرة."},
+    {t:"بيزق عربية أو بيسحبها وهو بيعمل صوتها؟",
+     h:"أو بيحرّك أي لعبة بعجل."},
+    {t:"بيمسك المعلقة أو الكوباية ويحاول ياكل أو يشرب لوحده؟",
+     h:"حتى لو بينزل الأكل حواليه، المهم إنه بيحاول."},
+    {t:"بيعمل نفسه بيأكل العروسة أو بيشربها من الكوباية الفاضية؟",
+     h:"أو بيدّي الدبدوب ياكل، أو بينيم العروسة."},
+    {t:"بيشاور بإيده على حاجة عشان تبصي عليها؟",
+     h:"مش بيسحب إيدك بس، لازم يشاور ويبص لك."},
+    {t:"بيجيب حاجة لما تقولي «هات الكورة» من غير ما تشاوري عليها؟",
+     h:"يعني بيفهم الكلام من غير إشارة."},
+    {t:"بيقلّد حاجة بتعمليها؟",
+     h:"بيمسح الترابية، بيحط التليفون على ودنه، بيسلّم بإيده."},
+    {t:"بيلعب جنب أطفال تانية وبياخد باله منهم؟",
+     h:"مش لازم يلعب معاهم، المهم إنه مش منعزل خالص."},
+    {t:"بيرجّع الكورة أو اللعبة لما تراميها له؟",
+     h:"تبادل بسيط، حتى لو بيرميها في اتجاه تاني."},
+    {t:"بيدوّر على اللعبة اللي وقعت أو اتخبّت منه؟",
+     h:"بيبص حواليه أو بيرفع الحاجة اللي اتغطت بيها."}
+  ];
+
+  var TIPS = [
+    "حطي ٣ مكعبات أو علب فوق بعض وقدّامه حط واحدة، واستني منه يحاول.",
+    "العبوا «هات وادي» بكورة أو لعبة، وابدأي إنتي الأول.",
+    "خبّي لعبة تحت قماشة وهو بيبص، وقولي «فين؟» وسيبيه يدوّر.",
+    "اعملي حاجات بسيطة قدامه بالصوت: تمسيح، تسليم، تليفون على الودن، وكرّريها كل يوم.",
+    "وقت الأكل، حطي المعلقة في إيده وسيبيه يحاول، ولو لخبط مش مشكلة.",
+    "شاوري على الحاجات اللي هو عايزها وقولي اسمها، واستني منه يشاور هو كمان.",
+    "خلي فيه وقت قصير كل يوم يلعب جنب أطفال تانية، ولو طفل واحد بس."
+  ];
+
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var listEl = document.getElementById('qlist');
+  var submitEl = document.getElementById('submit');
+  var progText = document.getElementById('progText');
+  var progLeft = document.getElementById('progLeft');
+  var bar = document.getElementById('bar');
+  var formEl = document.getElementById('form');
+  var introEl = document.getElementById('intro');
+  var resultEl = document.getElementById('result');
+  var resultBody = document.getElementById('resultBody');
+
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt !== undefined) e.textContent = txt;
+    return e;
+  }
+
+  QUESTIONS.forEach(function(q, i){
+    var row = el('div','q');
+    row.appendChild(el('span','num','سؤال ' + (i+1) + ' من ' + QUESTIONS.length));
+    row.appendChild(el('span','txt', q.t));
+    row.appendChild(el('span','hint', q.h));
+    var opts = el('div','opts');
+    ['نعم','لسه'].forEach(function(label, idx){
+      var b = el('button','opt' + (idx ? ' no' : ''), label);
+      b.type = 'button';
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){
+        answers[i] = (idx === 0);
+        Array.prototype.forEach.call(opts.children, function(c, j){
+          c.setAttribute('aria-pressed', j === idx ? 'true' : 'false');
+        });
+        update();
+      });
+      opts.appendChild(b);
+    });
+    row.appendChild(opts);
+    listEl.appendChild(row);
+  });
+
+  function answered(){
+    return answers.filter(function(a){ return a !== null; }).length;
+  }
+
+  function update(){
+    var n = answered();
+    progText.textContent = 'جاوبتي على ' + n + ' من ' + QUESTIONS.length;
+    progLeft.textContent = n === QUESTIONS.length ? 'خلصتي' : ('فاضل ' + (QUESTIONS.length - n));
+    bar.style.width = (n / QUESTIONS.length * 100) + '%';
+    submitEl.disabled = n < QUESTIONS.length;
+  }
+
+  function buildResult(){
+    var yes = answers.filter(function(a){ return a === true; }).length;
+    var noIdx = [];
+    answers.forEach(function(a, i){ if(a === false) noIdx.push(i); });
+    var no = noIdx.length;
+
+    resultBody.innerHTML = '';
+
+    var box = el('div','verdict');
+    var tag = el('span','tag');
+    var h = el('h2');
+    var p = el('p');
+    var cnt = el('p','count','جاوبتي «نعم» على ' + yes + ' من ' + QUESTIONS.length + ' سؤال');
+
+    if(no === 0){
+      box.className = 'verdict v-clear';
+      tag.textContent = 'إجاباتك كلها نعم';
+      h.textContent = 'اللعب الوظيفي عند طفلك ماشي زي المتوقع لسنه';
+      p.textContent = 'الحاجات اللي سألنا عنها كلها بتبان في لعبه اليومي، وده مؤشر مطمّن. برضه ده مش معناه إن كل حاجة تمام خلاص: لو حسّيتي في أي وقت إن الكلام أو اللعب أو السمع مش طبيعي، أو إنه فقد مهارة كان بيعملها، استشيري مختص من غير ما تستني.';
+    } else if(no <= 3){
+      box.className = 'verdict v-watch';
+      tag.textContent = 'حاجات لسه بتبان';
+      h.textContent = no === 1 ? 'فيه حاجة واحدة لسه محتاجة وقت' : 'فيه ' + no + ' حاجات لسه محتاجة وقت';
+      p.textContent = 'ده مش معناه إن فيه مشكلة. الأطفال في السن ده بيتفاوتوا كتير، وكتير منهم بيوصلوا للحاجات دي بعد كام شهر. جرّبي الأنشطة اللي تحت، ولو الحاجات دي لسه مش بتبان أو زادت، أو حسّيتي بقلق، اعرضي على أخصائي تخاطب أو أخصائي نمو الطفل من غير ما تستني.';
+    } else {
+      box.className = 'verdict v-follow';
+      tag.textContent = 'محتاجة متابعة';
+      h.textContent = 'فيه ' + no + ' حاجات من اللي سألنا عنها لسه مش بتبان';
+      p.textContent = 'ده مش تشخيص، بس العدد ده يستاهل إن حد شايف الطفل يبص عليه. تحت فيه أنشطة تجربيها في البيت، وكمان فيه سطر بيقولك امتى الأفضل تحجزي مع مختص.';
+    }
+
+    box.appendChild(tag);
+    box.appendChild(cnt);
+    box.appendChild(h);
+    box.appendChild(p);
+    resultBody.appendChild(box);
+
+    if(no > 0){
+      var c1 = el('div','card');
+      c1.appendChild(el('h3', null, 'الحاجات اللي إجابتها كانت «لسه»'));
+      var ul1 = el('ul','clean');
+      noIdx.forEach(function(i){
+        var li = el('li');
+        li.appendChild(el('strong', null, QUESTIONS[i].t));
+        ul1.appendChild(li);
+      });
+      c1.appendChild(ul1);
+      resultBody.appendChild(c1);
+    }
+
+    var c2 = el('div','card');
+    c2.appendChild(el('h3', null, 'جرّبيها في البيت'));
+    var ul2 = el('ul','clean tips');
+    var pick = TIPS.slice();
+    if(no === 0) pick = pick.slice(0, 4);
+    pick.forEach(function(t){ ul2.appendChild(el('li', null, t)); });
+    c2.appendChild(ul2);
+    c2.appendChild(el('p','small','خلي اللعب قصير وممتع، وكرّري الحاجة نفسها كل يوم شوية. الطفل بيتعلم بالتكرار.'));
+    resultBody.appendChild(c2);
+
+    if(no >= 4){
+      var c3 = el('div','card');
+      c3.appendChild(el('h3', null, 'امتى تشوفي مختص'));
+      var p3 = el('p', null, 'لو ٤ حاجات أو أكتر من دول لسه مش موجودة، أو لو لاحظتي إن طفلك فقد مهارة كان بيعملها قبل كده، أو مفيش كلام خالص في السن ده، الأفضل تحجزي مع أخصائي تخاطب أو نمو الطفل. الكشف المبكر بيفرق كتير، ومش معناه إن فيه مشكلة أكيدة.');
+      c3.appendChild(p3);
+      resultBody.appendChild(c3);
+    }
+
+    return no;
+  }
+
+  submitEl.addEventListener('click', function(){
+    buildResult();
+    introEl.style.display = 'none';
+    formEl.style.display = 'none';
+    resultEl.classList.add('show');
+    window.scrollTo(0,0);
+  });
+
+  document.getElementById('again').addEventListener('click', function(){
+    answers = new Array(QUESTIONS.length).fill(null);
+    Array.prototype.forEach.call(listEl.querySelectorAll('.opt'), function(b){
+      b.setAttribute('aria-pressed','false');
+    });
+    update();
+    resultEl.classList.remove('show');
+    introEl.style.display = '';
+    formEl.style.display = '';
+    window.scrollTo(0,0);
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
